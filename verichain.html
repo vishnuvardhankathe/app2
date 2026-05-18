@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeriChain — Blockchain Product Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0d0f;
+      --surface: #111518;
+      --surface2: #181d21;
+      --border: #1e2830;
+      --border2: #2a3540;
+      --text: #e8edf2;
+      --muted: #6a8096;
+      --accent: #00e5a0;
+      --accent2: #0077ff;
+      --warn: #ff5c5c;
+      --amber: #ffb800;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: 10%;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,119,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-icon {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent);
+      border-radius: 6px;
+    }
+
+    .logo-icon svg { width: 20px; height: 20px; }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      gap: 1.75rem;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.2);
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-title .hl { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 520px;
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+      margin: 3px 0;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 3rem;
+    }
+
+    /* SCANNER */
+    .scanner-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .barcode-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .barcode-input-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px; height: 16px;
+      color: var(--muted);
+    }
+
+    .barcode-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      padding: 11px 12px 11px 40px;
+      outline: none;
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .barcode-input::placeholder { color: var(--muted); }
+
+    .barcode-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,160,0.1);
+    }
+
+    .scan-btn {
+      background: var(--accent);
+      color: #001a10;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 24px;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+      transition: all 0.15s;
+    }
+
+    .scan-btn:hover { background: #00ffb2; transform: translateY(-1px); }
+    .scan-btn:active { transform: scale(0.97); }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .preset-tag {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .preset-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,229,160,0.06);
+    }
+
+    /* LOADING BAR */
+    .loading-bar {
+      height: 2px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    .loading-bar.active { display: block; }
+
+    .loading-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 1px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* RESULT */
+    .result-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    .result-section.visible {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.genuine {
+      background: rgba(0,229,160,0.12);
+      border: 1px solid rgba(0,229,160,0.3);
+      color: var(--accent);
+    }
+
+    .status-badge.fake {
+      background: rgba(255,92,92,0.12);
+      border: 1px solid rgba(255,92,92,0.3);
+      color: var(--warn);
+    }
+
+    .status-badge.unregistered {
+      background: rgba(255,184,0,0.12);
+      border: 1px solid rgba(255,184,0,0.3);
+      color: var(--amber);
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .genuine .status-dot  { background: var(--accent); }
+    .fake .status-dot     { background: var(--warn); }
+    .unregistered .status-dot { background: var(--amber); }
+
+    .product-meta { flex: 1; }
+
+    .product-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-id {
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .detail-key {
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+    }
+
+    .detail-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chain-section-title {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .chain-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 1rem;
+    }
+
+    .chain-item:last-child { padding-bottom: 0; }
+
+    .chain-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .chain-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+      margin-top: 3px;
+    }
+
+    .chain-dot.warn  { background: var(--warn);  box-shadow: 0 0 0 1px var(--warn); }
+    .chain-dot.amber { background: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+
+    .chain-vert {
+      width: 1px;
+      flex: 1;
+      background: var(--border2);
+      margin-top: 4px;
+    }
+
+    .chain-item:last-child .chain-vert { display: none; }
+
+    .chain-body { flex: 1; }
+
+    .chain-event {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .chain-meta {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hash-row {
+      margin-top: 7px;
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      color: var(--border2);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .hash-label {
+      color: var(--muted);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 5px;
+    }
+
+    .fake-warning {
+      background: rgba(255,92,92,0.08);
+      border: 1px solid rgba(255,92,92,0.25);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 1.25rem;
+    }
+
+    .fake-warning-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn);
+      margin-bottom: 6px;
+    }
+
+    .fake-warning-body {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* HOW IT WORKS */
+    .how-it-works {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    .step-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 14px;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .step-icon {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      background: rgba(0,229,160,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-icon svg { width: 14px; height: 14px; stroke: var(--accent); }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .step-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* RECENT SCANS */
+    .recent-scans {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .scan-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .scan-row:last-child { border-bottom: none; }
+
+    .scan-row:hover { background: rgba(255,255,255,0.025); }
+
+    .scan-indicator {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .scan-indicator.g { background: var(--accent); }
+    .scan-indicator.f { background: var(--warn); }
+    .scan-indicator.u { background: var(--amber); }
+
+    .scan-code {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      flex-shrink: 0;
+      min-width: 140px;
+    }
+
+    .scan-product {
+      font-size: 13px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .scan-status {
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .scan-status.g { color: var(--accent); }
+    .scan-status.f { color: var(--warn); }
+    .scan-status.u { color: var(--amber); }
+
+    .scan-time {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+    }
+
+    footer span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.5rem; }
+      .main { padding: 1.25rem 1.5rem 2rem; }
+      .hero-title { font-size: 30px; }
+      .stats-bar { gap: 1rem; }
+      .stat-divider { display: none; }
+      .nav-links { display: none; }
+      .scan-code { min-width: 100px; }
+      footer { flex-direction: column; gap: 6px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo-row">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="3" width="2.5" height="14" fill="#001a10"/>
+        <rect x="4.5" y="3" width="1.5" height="14" fill="#001a10"/>
+        <rect x="7" y="3" width="3" height="14" fill="#001a10"/>
+        <rect x="11.5" y="3" width="1.5" height="14" fill="#001a10"/>
+        <rect x="14" y="3" width="2" height="14" fill="#001a10"/>
+        <rect x="17" y="3" width="2" height="14" fill="#001a10"/>
+      </svg>
+    </div>
+    <span class="logo-text">VERI<span>CHAIN</span></span>
+    <nav class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Register Product</a>
+      <a href="#">API</a>
+      <a href="#">Docs</a>
+    </nav>
+  </div>
+
+  <div class="hero-eyebrow">Blockchain-Powered Verification</div>
+  <h1 class="hero-title">Scan once.<br><span class="hl">Know it's real.</span></h1>
+  <p class="hero-sub">Every authentic product carries an immutable record on the blockchain. Scan its barcode to verify origin, supply chain, and ownership — instantly.</p>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-val">2.4M+</span>
+      <span class="stat-label">Products registered</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-val">98.7%</span>
+      <span class="stat-label">Detection accuracy</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-val">142</span>
+      <span class="stat-label">Partner brands</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-val">&lt;0.8s</span>
+      <span class="stat-label">Avg. verify time</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- SCANNER -->
+  <div class="scanner-section">
+    <div class="section-label">Barcode Verification</div>
+    <div class="input-row">
+      <div class="barcode-input-wrap">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="3" width="2" height="10" rx="0.5"/>
+          <rect x="4" y="3" width="1" height="10" rx="0.5"/>
+          <rect x="6" y="3" width="2" height="10" rx="0.5"/>
+          <rect x="9.5" y="3" width="1.5" height="10" rx="0.5"/>
+          <rect x="12" y="3" width="1" height="10" rx="0.5"/>
+          <rect x="14" y="3" width="1" height="10" rx="0.5"/>
+        </svg>
+        <input class="barcode-input" id="barcodeInput" type="text" placeholder="Enter barcode / serial number..." />
+      </div>
+      <button class="scan-btn" onclick="runVerification()">Verify →</button>
+    </div>
+    <div class="presets">
+      <span class="preset-label">Try:</span>
+      <span class="preset-tag" onclick="setPreset('VRC-8821-NIKE-AX9')">VRC-8821-NIKE-AX9</span>
+      <span class="preset-tag" onclick="setPreset('VRC-4402-FAKE-BR7')">VRC-4402-FAKE-BR7</span>
+      <span class="preset-tag" onclick="setPreset('VRC-0091-UNREG-ZZ1')">VRC-0091-UNREG-ZZ1</span>
+      <span class="preset-tag" onclick="setPreset('VRC-1192-APPL-M2X')">VRC-1192-APPL-M2X</span>
+    </div>
+  </div>
+
+  <!-- LOADING BAR -->
+  <div class="loading-bar" id="loadingBar">
+    <div class="loading-fill" id="loadingFill"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-section" id="resultSection"></div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-it-works">
+    <div class="section-label">How VeriChain works</div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5">
+            <rect x="1" y="2" width="4" height="10" rx="1"/>
+            <rect x="6" y="2" width="2" height="10" rx="0.5"/>
+            <rect x="9.5" y="2" width="3.5" height="10" rx="1"/>
+          </svg>
+        </div>
+        <div class="step-title">Manufacturer registers</div>
+        <div class="step-desc">Brand mints a unique digital certificate for each product, written permanently to the blockchain.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5">
+            <path d="M2 4H12M2 7H12M2 10H8"/>
+            <circle cx="11" cy="10" r="2"/>
+            <path d="M11 8.5V11M9.5 10H12.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-title">Supply chain logged</div>
+        <div class="step-desc">Every handoff — factory, freight, distributor, retail — is timestamped and hashed into the chain.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5">
+            <circle cx="6" cy="6" r="4"/>
+            <path d="M9 9L13 13" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-title">You scan & verify</div>
+        <div class="step-desc">Scan the barcode with this tool. Hash is computed, matched against the ledger, result returned instantly.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5">
+            <path d="M2 7L5 10L12 4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="step-title">Authentic confirmed</div>
+        <div class="step-desc">Genuine products show full chain history. Fakes have no matching record or show tampered metadata.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT SCANS -->
+  <div class="recent-scans">
+    <div class="section-label">Recent verifications</div>
+    <div id="recentScans">
+      <div class="scan-row" onclick="setPreset('VRC-8821-NIKE-AX9'); runVerification()">
+        <div class="scan-indicator g"></div>
+        <span class="scan-code">VRC-8821-NIKE-AX9</span>
+        <span class="scan-product">Nike Air Max 270</span>
+        <span class="scan-status g">Genuine</span>
+        <span class="scan-time">2m ago</span>
+      </div>
+      <div class="scan-row" onclick="setPreset('VRC-4402-FAKE-BR7'); runVerification()">
+        <div class="scan-indicator f"></div>
+        <span class="scan-code">VRC-4402-FAKE-BR7</span>
+        <span class="scan-product">Adidas Ultraboost</span>
+        <span class="scan-status f">Counterfeit</span>
+        <span class="scan-time">7m ago</span>
+      </div>
+      <div class="scan-row" onclick="setPreset('VRC-1192-APPL-M2X'); runVerification()">
+        <div class="scan-indicator g"></div>
+        <span class="scan-code">VRC-1192-APPL-M2X</span>
+        <span class="scan-product">Apple AirPods Pro</span>
+        <span class="scan-status g">Genuine</span>
+        <span class="scan-time">14m ago</span>
+      </div>
+      <div class="scan-row" onclick="setPreset('VRC-0091-UNREG-ZZ1'); runVerification()">
+        <div class="scan-indicator u"></div>
+        <span class="scan-code">VRC-0091-UNREG-ZZ1</span>
+        <span class="scan-product">Unknown product</span>
+        <span class="scan-status u">Unregistered</span>
+        <span class="scan-time">21m ago</span>
+      </div>
+      <div class="scan-row">
+        <div class="scan-indicator g"></div>
+        <span class="scan-code">VRC-3347-LVMH-P88</span>
+        <span class="scan-product">Louis Vuitton Speedy</span>
+        <span class="scan-status g">Genuine</span>
+        <span class="scan-time">34m ago</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>VERICHAIN</span> &mdash; Blockchain product verification platform &copy; 2025
+  <span style="color: var(--muted);">Powered by Ethereum L2 &bull; 142 partner brands</span>
+</footer>
+
+<script>
+  const PRODUCTS = {
+    'VRC-8821-NIKE-AX9': {
+      status: 'genuine',
+      name: 'Nike Air Max 270',
+      brand: 'Nike Inc.',
+      category: 'Footwear',
+      origin: 'Vietnam',
+      mfgDate: '2024-09-12',
+      sku: 'AH8050-002',
+      chain: [
+        { event: 'Product manufactured', meta: 'Nike Factory — Ho Chi Minh City, Vietnam', time: '2024-09-12 06:14 UTC', hash: '0x4a2f8c1d9e3b7a6f2c5d1e8b3a7f9c2d4e6a1b8c' },
+        { event: 'Quality control passed', meta: 'Nike QC Lab — Singapore', time: '2024-09-18 11:02 UTC', hash: '0x7b1e9d4c2f6a3e8d1b5c4f2a9e7c3d6b1a4f8e2c' },
+        { event: 'Shipped to distributor', meta: 'DHL Express — Singapore → Dubai hub', time: '2024-09-21 03:45 UTC', hash: '0x2c6a9e1d4b8f3c7a2e5d9b1c4f6e3a8d7c2b5f1e' },
+        { event: 'Regional warehouse received', meta: 'Nike Distribution — Dubai, UAE', time: '2024-09-26 14:20 UTC', hash: '0x9e3c7b2d5f1a4e6c8b3d2f7a1e5c9b4d6f3a8e2c' },
+        { event: 'Retail transfer confirmed', meta: 'Nike Store — Mall of Emirates', time: '2024-10-04 09:30 UTC', hash: '0x1d8b4e6f2c9a3d7e5b1c4f8a2e6d9c3b7a5f1e4d' }
+      ]
+    },
+    'VRC-1192-APPL-M2X': {
+      status: 'genuine',
+      name: 'Apple AirPods Pro (2nd Gen)',
+      brand: 'Apple Inc.',
+      category: 'Consumer Electronics',
+      origin: 'China',
+      mfgDate: '2024-07-08',
+      sku: 'MTJV3LL/A',
+      chain: [
+        { event: 'Manufactured at Foxconn', meta: 'Foxconn — Zhengzhou, China', time: '2024-07-08 08:00 UTC', hash: '0xf3e2a1c4d9b7e6f2c5d8a3b1e9f4c6d2a7b5e1c3' },
+        { event: 'Apple certification passed', meta: 'Apple QA — Shenzhen, China', time: '2024-07-14 13:30 UTC', hash: '0xa2c5d8f1e4b7a3c6d9f2e5b8c1d4a7f3e6b2c9d5' },
+        { event: 'Exported to US warehouse', meta: 'FedEx International — Los Angeles, USA', time: '2024-07-22 17:00 UTC', hash: '0xd1e4f7a2c5b8d3f6e9a4c7b2d5f8a1e4c7b3d6f9' },
+        { event: 'Apple Store stocked', meta: 'Apple Inc. — Regional Fulfilment Centre', time: '2024-07-29 09:00 UTC', hash: '0xb6e9c2d5f8a3b7e4c1d8f2a5b9e6c3d7f1a4b8e5' }
+      ]
+    },
+    'VRC-4402-FAKE-BR7': {
+      status: 'fake',
+      name: 'Adidas Ultraboost (claimed)',
+      brand: 'Unknown source',
+      category: 'Footwear',
+      origin: 'Unknown',
+      mfgDate: 'N/A',
+      sku: 'BLOCKED',
+      chain: [
+        { event: 'Barcode detected', meta: 'Hash mismatch found in ledger lookup', time: '2025-02-03 19:11 UTC', hash: '0xde4d2a9b...mismatch_detected', warn: true },
+        { event: 'Counterfeit alert raised', meta: 'Certificate signature does not match Adidas registry', time: '2025-02-03 19:11 UTC', hash: '0xfake000000000000000000000000000000000000', warn: true }
+      ]
+    },
+    'VRC-0091-UNREG-ZZ1': {
+      status: 'unregistered',
+      name: 'Product not found',
+      brand: 'Not in registry',
+      category: '—',
+      origin: '—',
+      mfgDate: '—',
+      sku: '—',
+      chain: [
+        { event: 'Barcode scanned', meta: 'No record found in VeriChain ledger', time: new Date().toISOString().replace('T',' ').substring(0,19) + ' UTC', hash: '0x0000...not_registered', amber: true }
+      ]
+    }
+  };
+
+  function setPreset(code) {
+    document.getElementById('barcodeInput').value = code;
+  }
+
+  function runVerification() {
+    const code = document.getElementById('barcodeInput').value.trim();
+    if (!code) return;
+
+    const lb = document.getElementById('loadingBar');
+    const lf = document.getElementById('loadingFill');
+    const rs = document.getElementById('resultSection');
+
+    rs.classList.remove('visible');
+    lb.classList.add('active');
+    lf.style.width = '0%';
+
+    setTimeout(() => lf.style.width = '40%', 50);
+    setTimeout(() => lf.style.width = '78%', 300);
+    setTimeout(() => lf.style.width = '95%', 620);
+
+    setTimeout(() => {
+      lb.classList.remove('active');
+      lf.style.width = '0%';
+      renderResult(code);
+      addToRecent(code);
+    }, 950);
+  }
+
+  function renderResult(code) {
+    const p = PRODUCTS[code];
+    const rs = document.getElementById('resultSection');
+
+    if (!p) {
+      rs.innerHTML = `
+        <div class="result-header">
+          <div class="status-badge unregistered"><div class="status-dot"></div>Not Found</div>
+          <div class="product-meta">
+            <div class="product-name">No record for this barcode</div>
+            <div class="product-id">${code}</div>
+          </div>
+        </div>
+        <div class="fake-warning" style="background:rgba(255,184,0,0.08);border-color:rgba(255,184,0,0.25);">
+          <div class="fake-warning-title" style="color:var(--amber)">Barcode not in registry</div>
+          <div class="fake-warning-body">This barcode was not found in the VeriChain database. The product may be from a brand not yet partnered with VeriChain, or the barcode may have been tampered with. Exercise caution.</div>
+        </div>`;
+      rs.classList.add('visible');
+      rs.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
+    const statusLabel = p.status === 'genuine' ? 'Authentic Product' : p.status === 'fake' ? 'Counterfeit Detected' : 'Not Registered';
+
+    const chainHTML = p.chain.map(c => `
+      <div class="chain-item">
+        <div class="chain-line">
+          <div class="chain-dot ${c.warn ? 'warn' : c.amber ? 'amber' : ''}"></div>
+          <div class="chain-vert"></div>
+        </div>
+        <div class="chain-body">
+          <div class="chain-event">${c.event}</div>
+          <div class="chain-meta">${c.meta}</div>
+          <div class="chain-meta">${c.time}</div>
+          <div class="hash-row"><span class="hash-label">block hash</span>${c.hash}</div>
+        </div>
+      </div>`).join('');
+
+    rs.innerHTML = `
+      <div class="result-header">
+        <div class="status-badge ${p.status}"><div class="status-dot"></div>${statusLabel}</div>
+        <div class="product-meta">
+          <div class="product-name">${p.name}</div>
+          <div class="product-id">${code}</div>
+        </div>
+      </div>
+      ${p.status === 'fake' ? `
+        <div class="fake-warning">
+          <div class="fake-warning-title">Warning: Do not use this product</div>
+          <div class="fake-warning-body">The barcode on this item does not match any registered product in the VeriChain ledger. The cryptographic signature is invalid. This product is likely counterfeit. Please report it to the brand and local authorities.</div>
+        </div>` : `
+        <div class="details-grid">
+          <div class="detail-card"><div class="detail-key">Brand</div><div class="detail-val">${p.brand}</div></div>
+          <div class="detail-card"><div class="detail-key">Category</div><div class="detail-val">${p.category}</div></div>
+          <div class="detail-card"><div class="detail-key">Origin</div><div class="detail-val">${p.origin}</div></div>
+          <div class="detail-card"><div class="detail-key">Manufactured</div><div class="detail-val">${p.mfgDate}</div></div>
+          <div class="detail-card"><div class="detail-key">SKU</div><div class="detail-val" style="font-family:'Space Mono';font-size:11px">${p.sku}</div></div>
+          <div class="detail-card"><div class="detail-key">Blockchain</div><div class="detail-val" style="color:var(--accent)">Ethereum L2</div></div>
+        </div>`}
+      <div class="chain-section-title">Blockchain custody trail — ${p.chain.length} record${p.chain.length !== 1 ? 's' : ''}</div>
+      <div class="chain-timeline">${chainHTML}</div>`;
+
+    rs.classList.add('visible');
+    rs.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  let recentData = [
+    { code: 'VRC-8821-NIKE-AX9',  name: 'Nike Air Max 270',       status: 'g', time: '2m ago' },
+    { code: 'VRC-4402-FAKE-BR7',  name: 'Adidas Ultraboost',      status: 'f', time: '7m ago' },
+    { code: 'VRC-1192-APPL-M2X',  name: 'Apple AirPods Pro',      status: 'g', time: '14m ago' },
+    { code: 'VRC-0091-UNREG-ZZ1', name: 'Unknown product',        status: 'u', time: '21m ago' },
+    { code: 'VRC-3347-LVMH-P88',  name: 'Louis Vuitton Speedy',   status: 'g', time: '34m ago' },
+  ];
+
+  const statusMap = { g: 'Genuine', f: 'Counterfeit', u: 'Unregistered' };
+
+  function addToRecent(code) {
+    const p = PRODUCTS[code];
+    const sc = p ? (p.status === 'genuine' ? 'g' : p.status === 'fake' ? 'f' : 'u') : 'u';
+    const name = p ? p.name : 'Unknown product';
+    recentData.unshift({ code, name, status: sc, time: 'just now' });
+    if (recentData.length > 6) recentData.pop();
+    renderRecent();
+  }
+
+  function renderRecent() {
+    document.getElementById('recentScans').innerHTML = recentData.map(r => `
+      <div class="scan-row" onclick="setPreset('${r.code}'); runVerification()">
+        <div class="scan-indicator ${r.status}"></div>
+        <span class="scan-code">${r.code}</span>
+        <span class="scan-product">${r.name}</span>
+        <span class="scan-status ${r.status}">${statusMap[r.status]}</span>
+        <span class="scan-time">${r.time}</span>
+      </div>`).join('');
+  }
+
+  document.getElementById('barcodeInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') runVerification();
+  });
+</script>
+</body>
+</html>
